@@ -1,16 +1,18 @@
-# ZONKRIK Camera Recovery Studio 3.1
+# ZONKRIK Camera Recovery Studio 3.1.1
 
-Recover video from camcorder DVDs, import camera files and review partial results on Windows x64.
+Recover camcorder DVDs, import camera files and capture tapes on Windows 10 and 11 x64.
 
-[Download the Windows ZIP](https://github.com/sagnikpatra/zonkrik-camera-recovery-studio/releases/latest/download/ZONKRIK-Camera-Recovery-Studio-win64.zip) · [Release notes and checksum](https://github.com/sagnikpatra/zonkrik-camera-recovery-studio/releases/latest)
+## [Download the all-in-one Windows installer](https://github.com/sagnikpatra/zonkrik-camera-recovery-studio/releases/latest/download/ZONKRIK-Camera-Recovery-Studio-Setup-x64.exe)
 
-## Windows setup
+1. Download **ZONKRIK-Camera-Recovery-Studio-Setup-x64.exe**. You only need this file.
+2. Run Setup and follow the prompts. It installs offline for your Windows account.
+3. Click **Finish** to launch or open **ZONKRIK Camera Recovery Studio** from Start or the desktop.
 
-1. Download the ZIP above. The GitHub **Code** menu downloads source only. The Windows build is unsigned. To check the download, run `Get-FileHash .\ZONKRIK-Camera-Recovery-Studio-win64.zip` in PowerShell from Downloads and compare SHA-256 with the release.
-2. Use **Extract All** to a new writable folder on your PC. Keep the runtime, scripts and sounds folders together. Python is included in the Windows build.
-3. For video conversion and capture, follow the Windows build links on [FFmpeg's download page](https://ffmpeg.org/download.html). Extract the build and copy **ffmpeg.exe** and **ffprobe.exe** from its bin folder beside **ZONKRIK Handycam Recovery.exe**. These programs are separate downloads.
-4. Start **ZONKRIK Handycam Recovery.exe**. On **DVD / saved disc**, choose a fixed local destination separate from the source. The default is D:\Downloads\Handycam Video Recovery when D: is fixed, otherwise Handycam Video Recovery under your home Videos folder.
-5. Open **History / setup**. Check the free space and that both tools are present. This checks file presence only. Leave space for the disc image, extracts and converted clips.
+Includes Python, Tk, FFmpeg, FFprobe, PhotoRec, untrunc, runtime libraries and result sounds. No extra downloads or extraction required. Compatible hardware and Windows drivers are still required. Some device operations require administrator access.
+
+The installer is unsigned. Windows may show a publisher warning. Check the [release checksum](https://github.com/sagnikpatra/zonkrik-camera-recovery-studio/releases/latest) against the SHA-256 from PowerShell Get-FileHash.
+
+Choose a fixed local destination separate from the source. The default is D:\Downloads\Handycam Video Recovery when D: is fixed, otherwise Handycam Video Recovery under your home Videos folder. **History / setup** shows free space and checks for FFmpeg and FFprobe. Keep recovered files outside the installation folder. Uninstall through Windows Settings → Apps.
 
 ## Recover a DVD
 
@@ -28,7 +30,7 @@ Select the parent output folder on the DVD tab, then open **History / setup**. S
 
 - **Camera / cards** — select a source folder, card or supported portable camera. Preserve originals before conversion. Never save recovered files onto the source card.
 - **Tape capture** — connect compatible playback and capture hardware, select the input and format, then play the tape and capture in real time.
-- **Deleted / repair** — work on a saved image or duplicate file. PhotoRec and untrunc are optional external helpers. With Python 3.12 installed, run `python scripts/prepare_recovery_helpers.py` from the extracted folder to download them. Review the script and upstream licenses first. Publisher checksums may be unavailable.
+- **Deleted / repair** — work on a saved image or duplicate file. PhotoRec and untrunc are included in the installer.
 - **Devices / drivers** — inspect Windows device status. Use only matching signed packages from the hardware manufacturer.
 
 Recovery cannot guarantee unreadable or overwritten footage. Inferred backup scenes can overlap other recordings. Review partial clips individually.
@@ -40,7 +42,8 @@ Install Windows x64 Python 3.12 with Tkinter and Git. In PowerShell run
 ~~~powershell
 git clone https://github.com/sagnikpatra/zonkrik-camera-recovery-studio.git
 cd zonkrik-camera-recovery-studio
-# Copy ffmpeg.exe and ffprobe.exe here as described above.
+# Copy ffmpeg.exe and ffprobe.exe here from a Windows FFmpeg build.
+python scripts/prepare_recovery_helpers.py
 python app.py
 ~~~
 
@@ -53,3 +56,14 @@ python -m pip install -r requirements-dev.txt
 ~~~
 
 Build in a clean checkout. Keep the generated runtime beside the executable. Tests use local synthetic fixtures. Hardware support depends on the camera, drive and media. See THIRD-PARTY-NOTICES.txt for dependencies. No personal recordings, settings or logs are included in the release.
+
+## Building the installer
+
+Use a clean build directory and Inno Setup 6.7.4. Place the [Gyan 8.1.2 full build](https://github.com/GyanD/codexffmpeg/releases/tag/8.1.2) binaries in the project root, the pinned photorec.zip and untrunc.zip in work/downloads, and untrunc-9d86ec9.tar.gz and FFmpeg-3.3.4.tar.xz from the release in work/sources for license extraction. Verify the helper manifest against the committed copy. After build.ps1 run the following commands.
+
+~~~powershell
+python scripts/stage_installer.py
+ISCC.exe installer.iss
+~~~
+
+The installer is written to work/installer. Source archives on the release page are for developers only.

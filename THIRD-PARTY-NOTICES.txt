@@ -1,27 +1,33 @@
-ZONKRIK Camera Recovery Studio 3.0 — third-party notices
+ZONKRIK Camera Recovery Studio 3.1.1 for Windows x64
 
-FFmpeg / FFprobe 8.1.2: see FFmpeg-LICENSE.txt and upstream https://ffmpeg.org/
-FFmpeg binaries are separate downloads. Rebuild/source details:
-https://www.gyan.dev/ffmpeg/builds/ and https://ffmpeg.org/download.html
+The offline installer includes separate command-line programs invoked as
+subprocesses. Their licenses are supplied beside them. Upstream source archives
+are provided at https://github.com/sagnikpatra/zonkrik-camera-recovery-studio/releases/tag/v3.1.1
 
-PhotoRec / TestDisk 7.2 — Christophe Grenier / CGSecurity.
-GNU GPL version 2 or later. License files remain in tools/photorec/testdisk-7.2.
-App invokes PhotoRec only; it does not expose TestDisk partition-write actions.
-Project/source: https://www.cgsecurity.org/wiki/TestDisk
-Exact 7.2 source: https://www.cgsecurity.org/testdisk-7.2.tar.bz2
+FFmpeg and FFprobe 8.1.2 full build by Gyan Doshi, GPLv3. See FFmpeg-LICENSE.txt.
+https://github.com/GyanD/codexffmpeg/releases/tag/8.1.2
+https://github.com/FFmpeg/FFmpeg/commit/38b88335f9
+Run ffmpeg.exe -buildconf for the build configuration.
+https://www.gyan.dev/ffmpeg/builds/ lists external libraries and project links.
 
-Untrunc — anthwlock and contributors; upstream license files are retained in
- tools/untrunc/untrunc_x64. Source: https://github.com/anthwlock/untrunc
-Release used: latest asset untrunc_x64.zip, recorded SHA in download_manifest.
+PhotoRec 7.2 by Christophe Grenier and contributors, GPLv2 or later.
+See tools/photorec/COPYING.txt and AUTHORS.txt. Includes its Cygwin runtime.
+https://www.cgsecurity.org/wiki/TestDisk
+https://www.cgsecurity.org/testdisk-7.2.tar.bz2
+https://cygwin.com/packages/
 
-DVD-VR physical-format reader research references dvd-vr by Padraig Brady and
-contributors, GPL-2.0-or-later: https://github.com/pixelb/dvd-vr
-See the upstream repository for the original research source and license. This app's bounded Python parser interprets physical
-program extents and explicitly does not implement all edited program sets.
+untrunc CLI by anthwlock and contributors, GPLv2. See tools/untrunc/COPYING.txt.
+The upstream binary reports v1-9d86ec9-dirty with FFmpeg 3.3.4.
+https://github.com/anthwlock/untrunc/tree/9d86ec9
+https://ffmpeg.org/releases/ffmpeg-3.3.4.tar.xz
+Upstream source snapshots are not guaranteed byte-reproducible builds.
+Helper package URLs and checksums are in tools/download_manifest.json.
 
-Windows device/Shell APIs remain Microsoft Windows components; Windows drivers
-are not redistributed by this app. Matching signed vendor drivers must be
-obtained from the actual hardware manufacturer.
+Python runtime license in Python-LICENSE.txt. Packaged with PyInstaller.
+https://pyinstaller.org/ and https://www.python.org/
+Windows setup built with Inno Setup by Jordan Russell and Martijn Laan.
+https://jrsoftware.org/isinfo.php
 
-All helper download URLs, archive SHA-256 values and whether a publisher digest
-was verified are recorded in tools/download_manifest.json.
+DVD-VR research credit to Padraig Brady and contributors, GPL-2.0-or-later.
+https://github.com/pixelb/dvd-vr
+Windows device drivers are supplied by Windows or hardware manufacturers.

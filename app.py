@@ -11,7 +11,7 @@ from sound_notifications import ResultSounds
 from recovery_history import add_history
 from recovery_logging import DEFAULT_VIDEO_ROOT, fixed_folder
 
-VERSION='3.1.0'
+VERSION='3.1.1'
 BASE=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 DEFAULT=DEFAULT_VIDEO_ROOT
 
@@ -249,7 +249,7 @@ class App:
 
 if __name__=='__main__':
     if len(sys.argv)==3 and sys.argv[1]=='--diagnose':
-        result={'version':VERSION,'drives':{d:probe_disc(d) for d in optical_drives()},'ffmpeg_present':(BASE/'ffmpeg.exe').is_file()}
+        result={'version':VERSION,'drives':{d:probe_disc(d) for d in optical_drives()},'ffmpeg_present':(BASE/'ffmpeg.exe').is_file(),'ffprobe_present':(BASE/'ffprobe.exe').is_file(),'helpers':{tool:any((BASE/'tools').rglob(tool)) for tool in ('untrunc.exe','photorec_win.exe')}}
         Path(sys.argv[2]).write_text(json.dumps(result,indent=2),encoding='utf-8')
     else:
         root=tk.Tk();App(root);root.mainloop()
