@@ -1,7 +1,7 @@
 ZONKRIK Camera Recovery Studio 3.0 — third-party notices
 
 FFmpeg / FFprobe 8.1.2: see FFmpeg-LICENSE.txt and upstream https://ffmpeg.org/
-Bundled binaries preserve their original distribution. Rebuild/source details:
+FFmpeg binaries are separate downloads. Rebuild/source details:
 https://www.gyan.dev/ffmpeg/builds/ and https://ffmpeg.org/download.html
 
 PhotoRec / TestDisk 7.2 — Christophe Grenier / CGSecurity.
@@ -16,8 +16,7 @@ Release used: latest asset untrunc_x64.zip, recorded SHA in download_manifest.
 
 DVD-VR physical-format reader research references dvd-vr by Padraig Brady and
 contributors, GPL-2.0-or-later: https://github.com/pixelb/dvd-vr
-The original research source and copyright/license header are preserved in
-work/research/dvd-vr.c. This app's bounded Python parser interprets physical
+See the upstream repository for the original research source and license. This app's bounded Python parser interprets physical
 program extents and explicitly does not implement all edited program sets.
 
 Windows device/Shell APIs remain Microsoft Windows components; Windows drivers

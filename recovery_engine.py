@@ -1,6 +1,7 @@
 """All-track DVD recovery with persistent evidence and partial-data salvage."""
 from __future__ import annotations
 import hashlib,json,os,shutil,threading,time,traceback
+from recovery_logging import fixed_folder
 from pathlib import Path
 import recovery as low
 from recovery_logging import RunLogger,DEFAULT_VIDEO_ROOT,error_details
@@ -77,7 +78,7 @@ class RecoveryEngine:
         inventory=collect_videos(Path(self.drive+'\\'),self.log,self.check)
         if not inventory:return None
         required=sum(item['size_bytes'] for item in inventory['files'])*3+512*1024*1024
-        if shutil.disk_usage(self.dest.parent).free<required:raise low.RecoveryError('Not enough free space on D: to preserve all original files and recovered MP4 videos.')
+        if shutil.disk_usage(self.dest.parent).free<required:raise low.RecoveryError('Not enough free space on a fixed local drive to preserve all original files and recovered MP4 videos.')
         self.dest.mkdir(parents=True,exist_ok=False)
         self.report['mounted_filesystem']=inventory;self.report['expected_recordings']=len(inventory['files'])
         self.log('INFO','mounted_video_files_detected',inventory=inventory);self.save()
@@ -97,7 +98,7 @@ class RecoveryEngine:
             required=sum(t['count']*SECTOR for t in self.inventory)*3+512*1024*1024
             free=shutil.disk_usage(self.dest.parent).free
             self.log('INFO','storage_preflight',free_bytes=free,estimated_required_bytes=required)
-            if free<required:raise low.RecoveryError(f'Not enough free space on D:. Approximately {required/1024**3:.1f} GB is needed to preserve originals, extracts, MP4s and logs.')
+            if free<required:raise low.RecoveryError(f'Not enough free space on a fixed local drive. Approximately {required/1024**3:.1f} GB is needed to preserve originals, extracts, MP4s and logs.')
             self.dest.mkdir(parents=True,exist_ok=False);archive=self.dest/'Original recovery';archive.mkdir()
             write_json(archive/'track_inventory.json',self.inventory)
             self.log('INFO','disc_inventory',tracks=self.inventory,max_read_sectors=getattr(disc,'max_read_sectors',None))
@@ -294,7 +295,7 @@ class RecoveryEngine:
         return sources
     def run(self):
         try:
-            if self.dest.drive.upper()!='D:':raise low.RecoveryError('Choose a destination on D:.')
+            if not fixed_folder(self.dest):raise low.RecoveryError('Choose a destination on a fixed local drive.')
             mounted=None
             if self.saved_source:self.load_saved();mounted=self.saved_file_sources
             else:mounted=self.mounted_sources()

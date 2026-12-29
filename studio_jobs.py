@@ -1,4 +1,5 @@
 """Shared local jobs, durable diagnostics and cancellable process execution."""
+from recovery_logging import fixed_folder
 from pathlib import Path
 import datetime,hashlib,json,os,subprocess,sys,time,threading,traceback
 from recovery_logging import RunLogger,DEFAULT_VIDEO_ROOT,error_details
@@ -19,7 +20,7 @@ def sha256(path,check=lambda:None):
 class Job:
     def __init__(self,kind,parent=DEFAULT_VIDEO_ROOT,status=None,cancel=None):
         parent=Path(parent)
-        if parent.drive.upper()!='D:':raise ValueError('Save recoveries to D:.')
+        if not fixed_folder(parent):raise ValueError('Save recoveries to a fixed local drive.')
         parent.mkdir(parents=True,exist_ok=True)
         self.dest=parent/(kind+'_'+datetime.datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f'))
         self.log=RunLogger(DEFAULT_VIDEO_ROOT/'Logs'/self.dest.name,kind=kind,destination=str(self.dest))

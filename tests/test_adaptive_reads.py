@@ -3,7 +3,8 @@ from pathlib import Path
 from disc_imaging import DiscImager,SECTOR_BYTES
 from recovery import ReadError,DriveUnavailable
 
-ROOT=Path(r'D:\Downloads\Handycam Video Recovery\.test-work')
+ROOT=Path(__file__).resolve().parents[1]/'work'/'test-data'/Path(__file__).stem
+ROOT.mkdir(parents=True, exist_ok=True)
 def block(lba):return lba.to_bytes(4,'big')*(SECTOR_BYTES//4)
 
 class AdaptiveReadTests(unittest.TestCase):

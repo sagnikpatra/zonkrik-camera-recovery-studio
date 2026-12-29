@@ -4,8 +4,20 @@ import datetime,json,os,sys,threading,traceback,uuid
 from pathlib import Path
 from collections import Counter
 
-DEFAULT_VIDEO_ROOT=Path(r'D:\Downloads\Handycam Video Recovery')
-EMERGENCY_LOG_ROOT=Path(r'E:\Projects\Claude App\work\emergency-logs')
+import ctypes
+
+def fixed_folder(folder):
+    path = Path(folder)
+    if not path.is_absolute() or len(path.drive) != 2:
+        return False
+    try:
+        resolved = path.resolve()
+        return len(resolved.drive) == 2 and ctypes.windll.kernel32.GetDriveTypeW(resolved.anchor) == 3
+    except (OSError, ValueError, RuntimeError):
+        return False
+
+DEFAULT_VIDEO_ROOT = (Path('D:/Downloads') if fixed_folder('D:/') else Path.home()/'Videos')/'Handycam Video Recovery'
+EMERGENCY_LOG_ROOT=Path(os.environ.get('LOCALAPPDATA', Path.home()))/'ZONKRIK'/'emergency-logs'
 
 class LoggingFailure(RuntimeError):
     """Neither the requested directory nor the local emergency log is writable."""

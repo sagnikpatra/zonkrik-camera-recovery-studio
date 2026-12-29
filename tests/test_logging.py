@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-PROJECT = Path(r'E:\Projects\Claude App')
+PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 import recovery_logging as logging
 import recovery

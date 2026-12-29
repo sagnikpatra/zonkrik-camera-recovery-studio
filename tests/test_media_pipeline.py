@@ -13,7 +13,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 from media_pipeline import MediaPipeline, PipelineCancelled
 
-WORK = Path(r'D:\Downloads\Processing and video Encoding\2026-10-15\i-x20\work\media-tests')
+WORK = Path(__file__).resolve().parents[1]/'work'/'test-data'/Path(__file__).stem
 WORK.mkdir(parents=True, exist_ok=True)
 
 

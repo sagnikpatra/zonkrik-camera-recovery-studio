@@ -5,7 +5,8 @@ import studio_jobs
 from studio_jobs import Job
 from merge_images import merge_track_copies,SECTOR
 from portable_camera import import_portable,script_command
-ROOT=Path(r'D:\Downloads\Handycam Video Recovery\.test-work')
+ROOT=Path(__file__).resolve().parents[1]/'work'/'test-data'/Path(__file__).stem
+ROOT.mkdir(parents=True, exist_ok=True)
 class CopyMergeTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(dir=ROOT);self.root=Path(self.temp.name);self.addCleanup(self.temp.cleanup)

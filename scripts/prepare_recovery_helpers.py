@@ -1,6 +1,6 @@
 import hashlib,json,re,urllib.request,zipfile
 from pathlib import Path
-root=Path(__file__).resolve().parents[1];downloads=root/'work'/'downloads';downloads.mkdir(exist_ok=True)
+root=Path(__file__).resolve().parents[1];downloads=root/'work'/'downloads';downloads.mkdir(parents=True,exist_ok=True)
 tools=root/'tools';tools.mkdir(exist_ok=True)
 page=urllib.request.urlopen('https://www.cgsecurity.org/wiki/TestDisk_Download').read().decode()
 links=re.findall(r'href="([^"]+\.win64\.zip)"',page)

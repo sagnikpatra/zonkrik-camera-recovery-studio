@@ -42,7 +42,7 @@ def import_camera(source,job,photos=True,full_backup=True,convert=True):
     files=scan_files(source,job,photos,full_backup)
     if not files:raise ValueError('No selected media files were found in this source.')
     total=sum(i['bytes'] for i in files)
-    if shutil.disk_usage(job.dest).free<total*(3 if convert else 1)+128*1024*1024:raise OSError('Not enough space on D: for the selected backup and conversion.')
+    if shutil.disk_usage(job.dest).free<total*(3 if convert else 1)+128*1024*1024:raise OSError('Not enough space on the destination drive for the selected backup and conversion.')
     job.report.update(source=str(Path(source).resolve()),files=files,total_files=len(files),total_source_bytes=total)
     archive=job.dest/'Camera originals';archive.mkdir();done=0;videos=[]
     for index,item in enumerate(files,1):
@@ -109,7 +109,7 @@ def image_card(drive,job):
         if not kernel.DeviceIoControl(handle,0x7405c,None,0,ctypes.byref(size),8,ctypes.byref(returned),None):raise ctypes.WinError(ctypes.get_last_error())
         total=size.value
         if total<=0:raise OSError('The removable card reports no readable capacity.')
-        if shutil.disk_usage(job.dest).free<total+128*1024*1024:raise OSError('Not enough space on D: for a full card image.')
+        if shutil.disk_usage(job.dest).free<total+128*1024*1024:raise OSError('Not enough space on the destination drive for a full card image.')
         job.report.update(source_drive=drive,total_bytes=total,image=str(target),bad_ranges=bad,access='GENERIC_READ only; no lock, format or dismount commands')
         buffer=ctypes.create_string_buffer(1024*1024)
         with target.open('xb') as output:

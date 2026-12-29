@@ -11,6 +11,7 @@ if ($running) { throw 'Close ZONKRIK Handycam Recovery before rebuilding the exe
 python -m PyInstaller --noconfirm --onedir --windowed --contents-directory runtime --name 'ZONKRIK Handycam Recovery' --distpath (Join-Path $buildRoot 'package') --workpath (Join-Path $buildRoot 'cache') --specpath $buildRoot (Join-Path $project 'app.py')
 if ($LASTEXITCODE -ne 0) { throw 'PyInstaller build failed.' }
 $package = Join-Path $buildRoot 'package\ZONKRIK Handycam Recovery'
+New-Item -ItemType Directory -Path (Join-Path $project 'runtime') -Force | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $package 'runtime') | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $project 'runtime') -Recurse -Force }
 Copy-Item -LiteralPath (Join-Path $package 'ZONKRIK Handycam Recovery.exe') -Destination $target -Force
 Write-Output "Built app: $target"

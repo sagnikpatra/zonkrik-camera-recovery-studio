@@ -2,7 +2,7 @@ import sys,unittest,tempfile,threading
 from pathlib import Path
 from unittest.mock import patch,Mock
 from recovery_engine import RecoveryEngine,inspect_layout
-ROOT=Path(r'D:\Downloads\Handycam Video Recovery\.test-work');ROOT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1]/'work'/'test-data'/Path(__file__).stem;ROOT.mkdir(parents=True,exist_ok=True)
 class LaterTrackTests(unittest.TestCase):
     def test_timeout_reaches_later_video_but_removal_does_not(self):
         for reason,expected in [('NoReadProgress',2),('RepairBudgetExceeded',2),('DriveUnavailable',1),('DiscChanged',1)]:

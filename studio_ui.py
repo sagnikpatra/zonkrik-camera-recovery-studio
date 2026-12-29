@@ -135,7 +135,7 @@ class StudioPanels:
 
     def repair_tab(self,notebook):
         tab=self.tab(notebook,'Deleted / repair');self.label(tab,'Recover deleted files from a saved image',True)
-        self.label(tab,'PhotoRec reads a saved image and writes candidate files into a new D: folder. Names/folders may be lost; fragmented camera movies can need additional reconstruction. Recovered candidates require validation.')
+        self.label(tab,'PhotoRec reads a saved image and writes candidate files into a new recovery folder. Names/folders may be lost; fragmented camera movies can need additional reconstruction. Recovered candidates require validation.')
         self.image=self.path(tab,'Card/disc image (.img / .dd / .bin / .iso / .e01)')
         self.all_formats=tk.BooleanVar();self.keep_corrupt=tk.BooleanVar()
         ttk.Checkbutton(tab,text='Scan every PhotoRec file family (otherwise camera photo/video families)',variable=self.all_formats).pack(anchor='w')

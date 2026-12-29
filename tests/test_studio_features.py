@@ -11,7 +11,7 @@ from device_diagnostics import validate_driver_package
 from dvd_vr import parse_manager
 from recovery import Cancelled
 
-WORK=Path(r'D:\Downloads\Handycam Video Recovery\.test-work\v3-tests');WORK.mkdir(parents=True,exist_ok=True)
+WORK=Path(__file__).resolve().parents[1]/'work'/'test-data'/Path(__file__).stem;WORK.mkdir(parents=True,exist_ok=True)
 class ProgressTests(unittest.TestCase):
     def test_measured_eta_and_stall_recalibration(self):
         now=[0.0];tracker=ProgressTracker(lambda:now[0]);tracker.start();tracker.observe('',0)

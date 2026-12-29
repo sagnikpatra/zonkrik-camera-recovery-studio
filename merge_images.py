@@ -20,7 +20,7 @@ def merge_track_copies(paths,job,minimum_shared=8192):
     if len({str(source['path']) for source in sources})!=len(sources):raise ValueError('Choose distinct saved images.')
     first=max(sources,key=lambda source:source['available']);start=first['start'];count=first['count']
     if any(source['start']!=start or source['count']!=count for source in sources):raise ValueError('These copies have different track coordinates/capacities and will not be combined.')
-    if shutil.disk_usage(job.dest).free<count*SECTOR+128*1024*1024:raise OSError('Not enough space on D: for the combined image.')
+    if shutil.disk_usage(job.dest).free<count*SECTOR+128*1024*1024:raise OSError('Not enough space on the destination drive for the combined image.')
     track=first['state'].get('track',1);track=int(track.get('track',1) if isinstance(track,dict) else track)
     directory=job.dest/'Original recovery';directory.mkdir();target=directory/f'track_{track:02}.bin.partial'
     bad=first['bad']|set(range(start+first['available'],start+count));comparisons=[]

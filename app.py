@@ -8,9 +8,12 @@ from progress_tracking import ProgressTracker
 from studio_ui import StudioPanels
 from sound_notifications import ResultSounds
 
-VERSION='3.0.5'
+from recovery_history import add_history
+from recovery_logging import DEFAULT_VIDEO_ROOT, fixed_folder
+
+VERSION='3.1.0'
 BASE=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
-DEFAULT=Path(r'D:\Downloads\Handycam Video Recovery')
+DEFAULT=DEFAULT_VIDEO_ROOT
 
 class App:
     def __init__(self,root):
@@ -81,6 +84,7 @@ class App:
         for result,label in [('success','Test success'),('partial','Test partial / stopped'),('failure','Test failure')]:
             ttk.Button(sound_row,text=label,command=lambda result=result:self.sounds.play(result)).pack(side='left',padx=4)
         self.studio=StudioPanels(self,self.notebook)
+        add_history(self, BASE)
         self.refresh();root.protocol('WM_DELETE_WINDOW',self.close);root.after(100,self.poll);root.after(200,self.watch_drives);root.after(500,self.tick_timing)
     def tick_timing(self):
         if self.closed:return
@@ -109,7 +113,7 @@ class App:
                 threading.Thread(target=work,daemon=True).start()
         self.root.after(3000,self.watch_drives)
     def browse(self):
-        selected=filedialog.askdirectory(initialdir=str(DEFAULT if DEFAULT.exists() else Path('D:/')))
+        selected=filedialog.askdirectory(initialdir=str(DEFAULT if DEFAULT.exists() else DEFAULT.anchor))
         if selected:self.folder.set(selected)
     def store_settings(self):
         data={'folder':self.folder.get(),'latest':str(self.latest) if self.latest else None,'last_log_directory':str(self.last_log_directory),'sound_enabled':self.sound_enabled.get()}
@@ -127,7 +131,7 @@ class App:
         if hasattr(self,'studio'):self.studio.set_busy(value)
         if not value:self.refresh()
     def stop_operation(self):
-        self.cancel.set();self.stop.configure(state='disabled');self.footer_stop.configure(state='disabled');self.message.set('Stopping safely… Saved copies will remain on D:.')
+        self.cancel.set();self.stop.configure(state='disabled');self.footer_stop.configure(state='disabled');self.message.set('Stopping safely… Saved copies will remain in the selected folder.')
     def append(self,s):
         self.log.configure(state='normal');self.log.insert('end',s+'\n');self.log.see('end');self.log.configure(state='disabled')
     def callback_exception(self,kind,value,tb):
@@ -166,8 +170,8 @@ class App:
         if self.probing:self.root.after(200,lambda:self.start(saved_source));return
         drive=self.drive.get();parent=Path(self.folder.get())
         if not drive and not saved_source:self.message.set('Connect the DVD writer first.');return
-        if parent.drive.upper()!='D:':
-            self.app_log('ERROR','invalid_save_location',path=str(parent));return messagebox.showinfo('Save location','Choose a folder on D:.')
+        if not fixed_folder(parent):
+            self.app_log('ERROR','invalid_save_location',path=str(parent));return messagebox.showinfo('Save location','Choose a folder on a fixed local drive.')
         try:parent.mkdir(parents=True,exist_ok=True)
         except OSError as error:
             self.app_log.exception('create_save_folder',error,path=str(parent));return messagebox.showerror('Save location',str(error))

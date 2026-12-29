@@ -1,6 +1,7 @@
 """ZONKRIK read-only DVD recovery. Only inquiry/read SCSI commands are permitted."""
 import ctypes, json, os, shutil, subprocess, struct, threading, sys, time
 from ctypes import wintypes
+from recovery_logging import fixed_folder
 from pathlib import Path
 
 class Cancelled(Exception): pass
@@ -278,9 +279,9 @@ class LegacyRecovery:
         if errors:raise RecoveryError('Video saved, but decoding reported errors. See verification.log.')
         return combined,len(files)
     def run(self):
-        if self.dest.drive.upper()!='D:':raise RecoveryError('Choose a destination on D:.')
+        if not fixed_folder(self.dest):raise RecoveryError('Choose a destination on a fixed local drive.')
         if not self.ffmpeg.exists():raise RecoveryError('Keep ffmpeg.exe beside the app.')
-        if shutil.disk_usage(self.dest.parent).free<5*1024**3:raise RecoveryError('At least 5 GB free space on D: is required.')
+        if shutil.disk_usage(self.dest.parent).free<5*1024**3:raise RecoveryError('At least 5 GB free space on a fixed local drive is required.')
         # Check the physical medium before creating a folder or trying Explorer paths.
         ready=Disc(self.drive)
         try:ready.wait_ready(self.status,self.cancel)

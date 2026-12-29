@@ -14,7 +14,7 @@ from disc_imaging import DiscImager
 from resume_candidates import find_verified_previous
 
 SECTOR = 2048
-TEST_WORK = Path(r'D:\Downloads\Handycam Video Recovery\.test-work')
+TEST_WORK = Path(__file__).resolve().parents[1]/'work'/'test-data'/Path(__file__).stem
 TEST_WORK.mkdir(parents=True, exist_ok=True)
 
 
